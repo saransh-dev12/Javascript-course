@@ -6,6 +6,8 @@
     <title>Closure</title>
 </head>
 <body style="background-color: black;">
+    <button id = "orange"> Orange </button>
+    <button id = "green"> Green </button>
     <script>
         // function init(){
         //     let name = "Mozilla"; 
@@ -16,24 +18,55 @@
         // }
         // init();
 
-        function outer(){
-            let username = "Saransh"
-            //console.log("Outer", secret)
-            function inner(){
-                let secret = "123";
-                console.log("inner", username);
-            }
-            function innerTwo(){
-                console.log("innertwo", username);
-                console.log(secret);
+        // function outer(){
+        //     let username = "Saransh"
+        //     //console.log("Outer", secret)
+        //     function inner(){
+        //         let secret = "123";
+        //         console.log("inner", username);
+        //     }
+        //     function innerTwo(){
+        //         console.log("innertwo", username);
+        //         console.log(secret);
                 
-            }
-            inner()
-            innerTwo()
-        }
-        outer();
-        console.log("TOO OUTER", username);
+        //     }
+        //     inner()
+        //     innerTwo()
+        // }
+        // outer();
+        // console.log("TOO OUTER", username);
 
+        // function makeFunc(){
+        //     const name = "Mozilla";
+        //     function displayname(){
+        //         console.log(name);
+        //     }
+        //     return displayname;
+
+        // }
+
+        // const myFunc = makeFunc();
+        // myFunc();
+
+    </script>
+    <script>
+        document.getElementById("orange").onclick = function(){
+            document.body.style.backgroundColor = `orange`
+        }
+        document.getElementById("green").onclick = function(){
+            document.body.style.backgroundColor = `green`
+        }
+
+        function clickHandler(color){
+            // document.body.style.backgroundColor = `${color}`
+
+            return function(){
+                document.body.style.backgroundColor = `${color}`
+            }
+        }
+
+        document.getElementById('orange').onclick = clickHandler("orange")
+        document.getElementById('orange').onclick = clickHandler("green")
     </script>
 </body>
 </html>
